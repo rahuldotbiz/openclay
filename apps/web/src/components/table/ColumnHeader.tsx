@@ -20,7 +20,9 @@ import {
   EyeOff,
   Trash2,
   GripVertical,
+  Sparkles,
 } from "lucide-react";
+import { isEnrichmentColumn } from "@clayflow/shared";
 import { cn } from "@/lib/utils";
 import type { Column } from "@clayflow/shared";
 
@@ -49,6 +51,7 @@ interface ColumnHeaderProps {
   onDelete: () => void;
   onToggleVisibility: () => void;
   onResizeStart: (e: React.MouseEvent) => void;
+  onOpenEnrichment?: () => void;
   isDragging?: boolean;
 }
 
@@ -60,6 +63,7 @@ export function ColumnHeader({
   onDelete,
   onToggleVisibility,
   onResizeStart,
+  onOpenEnrichment,
   isDragging,
 }: ColumnHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -207,6 +211,21 @@ export function ColumnHeader({
                 </>
               )}
             </button>
+            {isEnrichmentColumn(column.type) && onOpenEnrichment && (
+              <>
+                <hr className="my-1 border-gray-200" />
+                <button
+                  className="w-full flex items-center gap-2 px-3 py-2 text-sm text-indigo-600 hover:bg-indigo-50"
+                  onClick={() => {
+                    onOpenEnrichment();
+                    setIsMenuOpen(false);
+                  }}
+                >
+                  <Sparkles className="h-4 w-4" />
+                  Configure Enrichment
+                </button>
+              </>
+            )}
             <hr className="my-1 border-gray-200" />
             <button
               className="w-full flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50"

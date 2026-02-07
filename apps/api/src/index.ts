@@ -9,6 +9,8 @@ import { tablesRoutes } from "./routes/tables.js";
 import { columnsRoutes } from "./routes/columns.js";
 import { rowsRoutes } from "./routes/rows.js";
 import { importExportRoutes } from "./routes/import-export.js";
+import { enrichmentRoutes } from "./routes/enrichment.js";
+import { startEnrichmentWorker } from "./workers/enrichment.js";
 
 const app = new Hono();
 
@@ -42,6 +44,9 @@ app.route("/api/tables", rowsRoutes);
 // Import/Export routes
 app.route("/api/tables", importExportRoutes);
 
+// Enrichment routes
+app.route("/api/enrichment", enrichmentRoutes);
+
 // Root route
 app.get("/", (c) => {
   return c.json({ message: "ClayFlow API" });
@@ -50,6 +55,9 @@ app.get("/", (c) => {
 const port = parseInt(process.env.API_PORT || "3001", 10);
 
 console.log(`Starting ClayFlow API on port ${port}...`);
+
+// Start enrichment worker
+startEnrichmentWorker();
 
 serve({
   fetch: app.fetch,

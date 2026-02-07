@@ -16,10 +16,15 @@ import { AddColumnDropdown } from "./AddColumnDropdown";
 import { useTableStore } from "@/stores/tableStore";
 import { useSelectionStore } from "@/stores/selectionStore";
 import type { Column, Row } from "@clayflow/shared";
+import { isEnrichmentColumn } from "@clayflow/shared";
 
 const ROW_HEIGHT = 40;
 
-export function DataTable() {
+interface DataTableProps {
+  onOpenEnrichment?: (column: Column) => void;
+}
+
+export function DataTable({ onOpenEnrichment }: DataTableProps) {
   const tableContainerRef = useRef<HTMLDivElement>(null);
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnWidths, setColumnWidths] = useState<Record<string, number>>({});
@@ -180,6 +185,11 @@ export function DataTable() {
               updateColumn(col.id, { isVisible: !col.isVisible })
             }
             onResizeStart={handleResizeStart(col.id)}
+            onOpenEnrichment={
+              isEnrichmentColumn(col.type) && onOpenEnrichment
+                ? () => onOpenEnrichment(col)
+                : undefined
+            }
           />
         ),
         cell: ({ row, getValue }) => {

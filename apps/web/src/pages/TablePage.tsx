@@ -1,21 +1,35 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Table2, Upload, Download } from "lucide-react";
+import { Table2, Upload, Download, Play, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/table/DataTable";
 import { CSVImport } from "@/components/import/CSVImport";
+import { EnrichmentSidebar } from "@/components/enrichment/EnrichmentSidebar";
 import { useTableStore } from "@/stores/tableStore";
+import { useEnrichmentStore } from "@/stores/enrichmentStore";
+import { useSelectionStore } from "@/stores/selectionStore";
+import { isEnrichmentColumn } from "@clayflow/shared";
+import type { Column } from "@clayflow/shared";
 
 export function TablePage() {
   const { tableId } = useParams<{ tableId: string }>();
-  const { activeTable, loading, setActiveTable, fetchRows } = useTableStore();
+  const { activeTable, columns, loading, setActiveTable, fetchRows } = useTableStore();
+  const { connectSSE, disconnectSSE, runEnrichment } = useEnrichmentStore();
+  const { selectedRowIds } = useSelectionStore();
   const [showImport, setShowImport] = useState(false);
+  const [enrichmentColumn, setEnrichmentColumn] = useState<Column | null>(null);
 
   useEffect(() => {
     if (tableId) {
       setActiveTable(tableId);
+      // Connect to SSE for real-time enrichment updates
+      connectSSE(tableId);
     }
-  }, [tableId, setActiveTable]);
+
+    return () => {
+      disconnectSSE();
+    };
+  }, [tableId, setActiveTable, connectSSE, disconnectSSE]);
 
   const handleExport = async () => {
     if (!tableId) return;
@@ -43,6 +57,26 @@ export function TablePage() {
     }
   };
 
+  const handleEnrichAll = async () => {
+    if (!tableId) return;
+
+    // Find first enrichment column
+    const enrichCol = columns.find((c) => isEnrichmentColumn(c.type));
+    if (enrichCol) {
+      setEnrichmentColumn(enrichCol);
+    }
+  };
+
+  const handleEnrichSelected = async () => {
+    if (!tableId || selectedRowIds.size === 0) return;
+
+    // Find first enrichment column
+    const enrichCol = columns.find((c) => isEnrichmentColumn(c.type));
+    if (enrichCol) {
+      await runEnrichment(tableId, enrichCol.id, Array.from(selectedRowIds));
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex-1 flex items-center justify-center">
@@ -62,6 +96,8 @@ export function TablePage() {
     );
   }
 
+  const hasEnrichmentColumns = columns.some((c) => isEnrichmentColumn(c.type));
+
   return (
     <div className="h-full flex flex-col">
       {/* Table header */}
@@ -73,6 +109,16 @@ export function TablePage() {
           )}
         </div>
         <div className="flex items-center gap-2">
+          {hasEnrichmentColumns && (
+            <Button
+              variant="default"
+              size="sm"
+              onClick={handleEnrichAll}
+            >
+              <Sparkles className="h-4 w-4 mr-1.5" />
+              Enrich
+            </Button>
+          )}
           <Button
             variant="outline"
             size="sm"
@@ -90,7 +136,7 @@ export function TablePage() {
 
       {/* Data table */}
       <div className="flex-1 overflow-hidden">
-        <DataTable />
+        <DataTable onOpenEnrichment={setEnrichmentColumn} />
       </div>
 
       {/* Import modal */}
@@ -103,6 +149,14 @@ export function TablePage() {
               fetchRows(tableId);
             }
           }}
+        />
+      )}
+
+      {/* Enrichment sidebar */}
+      {enrichmentColumn && (
+        <EnrichmentSidebar
+          column={enrichmentColumn}
+          onClose={() => setEnrichmentColumn(null)}
         />
       )}
     </div>
