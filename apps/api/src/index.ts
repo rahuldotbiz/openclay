@@ -4,6 +4,10 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
 import { authRoutes } from "./routes/auth.js";
+import { workspacesRoutes } from "./routes/workspaces.js";
+import { tablesRoutes } from "./routes/tables.js";
+import { columnsRoutes } from "./routes/columns.js";
+import { rowsRoutes } from "./routes/rows.js";
 
 const app = new Hono();
 
@@ -24,6 +28,15 @@ app.get("/api/health", (c) => {
 
 // Auth routes (handled by better-auth)
 app.route("/api/auth", authRoutes);
+
+// API routes
+app.route("/api/workspaces", workspacesRoutes);
+app.route("/api/tables", tablesRoutes);
+app.route("/api/columns", columnsRoutes);
+app.route("/api/rows", rowsRoutes);
+
+// Also mount rows under tables for convenience
+app.route("/api/tables", rowsRoutes);
 
 // Root route
 app.get("/", (c) => {
