@@ -1,7 +1,9 @@
+import "dotenv/config";
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
+import { authRoutes } from "./routes/auth.js";
 
 const app = new Hono();
 
@@ -19,6 +21,9 @@ app.use(
 app.get("/api/health", (c) => {
   return c.json({ ok: true });
 });
+
+// Auth routes (handled by better-auth)
+app.route("/api/auth", authRoutes);
 
 // Root route
 app.get("/", (c) => {
