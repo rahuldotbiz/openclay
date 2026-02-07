@@ -21,7 +21,7 @@ interface TableStore {
   // Actions
   fetchTables: (workspaceId: string) => Promise<void>;
   setActiveTable: (tableId: string) => Promise<void>;
-  createTable: (workspaceId: string, name: string) => Promise<Table>;
+  createTable: (workspaceId: string, name: string, description?: string) => Promise<Table>;
   updateTable: (
     tableId: string,
     updates: Partial<Table>
@@ -107,9 +107,9 @@ export const useTableStore = create<TableStore>((set, get) => ({
     }
   },
 
-  createTable: async (workspaceId: string, name: string) => {
+  createTable: async (workspaceId: string, name: string, description?: string) => {
     const table = await api
-      .post("tables", { json: { workspaceId, name } })
+      .post("tables", { json: { workspaceId, name, description } })
       .json<Table>();
     set((state) => ({ tables: [...state.tables, table] }));
     return table;

@@ -10,11 +10,7 @@ import { SignupPage } from "./pages/Signup";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { AppLayout } from "./components/layout/AppLayout";
 
-// Debug: check if React renders at all
-console.log("React app starting...");
-
 function App() {
-  console.log("App component rendering...");
   return (
     <>
       <Routes>

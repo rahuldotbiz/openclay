@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import { Table2, Upload, Download, Play, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/table/DataTable";
-import { CSVImport } from "@/components/import/CSVImport";
+import { FileImport } from "@/components/import/FileImport";
 import { EnrichmentSidebar } from "@/components/enrichment/EnrichmentSidebar";
 import { useTableStore } from "@/stores/tableStore";
 import { useEnrichmentStore } from "@/stores/enrichmentStore";
@@ -101,11 +101,11 @@ export function TablePage() {
   return (
     <div className="h-full flex flex-col">
       {/* Table header */}
-      <div className="px-4 py-3 border-b border-gray-200 bg-white flex items-center justify-between">
+      <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-gray-900">{activeTable.name}</h2>
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{activeTable.name}</h2>
           {activeTable.description && (
-            <p className="text-sm text-gray-500 mt-0.5">{activeTable.description}</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{activeTable.description}</p>
           )}
         </div>
         <div className="flex items-center gap-2">
@@ -141,7 +141,7 @@ export function TablePage() {
 
       {/* Import modal */}
       {showImport && tableId && (
-        <CSVImport
+        <FileImport
           tableId={tableId}
           onClose={() => setShowImport(false)}
           onSuccess={() => {

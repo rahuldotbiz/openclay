@@ -6,6 +6,7 @@ config({ path: resolve(process.cwd(), "../../.env") });
 
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
+import { randomBytes } from "crypto";
 import {
   users,
   workspaces,
@@ -13,6 +14,10 @@ import {
   columns,
   rows,
 } from "./schema.js";
+
+function generateId(): string {
+  return randomBytes(16).toString("base64url");
+}
 
 async function main() {
   const connectionString = process.env.DATABASE_URL;
@@ -25,10 +30,12 @@ async function main() {
 
   console.log("Seeding database...");
 
-  // Create demo user
+  // Create demo user (Note: this creates a user directly, not through better-auth)
+  // For actual auth, use the signup flow
   const [user] = await db
     .insert(users)
     .values({
+      id: generateId(),
       email: "demo@clayflow.com",
       name: "Demo User",
       plan: "free",
