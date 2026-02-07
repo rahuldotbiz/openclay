@@ -8,6 +8,7 @@ import { workspacesRoutes } from "./routes/workspaces.js";
 import { tablesRoutes } from "./routes/tables.js";
 import { columnsRoutes } from "./routes/columns.js";
 import { rowsRoutes } from "./routes/rows.js";
+import { importExportRoutes } from "./routes/import-export.js";
 
 const app = new Hono();
 
@@ -37,6 +38,9 @@ app.route("/api/rows", rowsRoutes);
 
 // Also mount rows under tables for convenience
 app.route("/api/tables", rowsRoutes);
+
+// Import/Export routes
+app.route("/api/tables", importExportRoutes);
 
 // Root route
 app.get("/", (c) => {
