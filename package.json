@@ -1,0 +1,27 @@
+{
+  "name": "clayflow",
+  "version": "0.0.1",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "lint": "turbo lint",
+    "db:generate": "npm run generate --workspace=@clayflow/db",
+    "db:migrate": "npm run migrate --workspace=@clayflow/db",
+    "db:seed": "npm run seed --workspace=@clayflow/db",
+    "test": "turbo test"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "npm@10.8.2"
+}
