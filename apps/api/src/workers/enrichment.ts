@@ -1,5 +1,5 @@
 import { Worker } from "bullmq";
-import { redis } from "../lib/redis.js";
+import { bullmqRedis } from "../lib/redis.js";
 import { type EnrichmentJobData } from "../lib/queue.js";
 import { processEnrichmentJob } from "../engine/enrichment.js";
 
@@ -18,7 +18,7 @@ export function startEnrichmentWorker() {
       return result;
     },
     {
-      connection: redis,
+      connection: bullmqRedis,
       concurrency: 5,
       limiter: {
         max: 10,

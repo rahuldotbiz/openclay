@@ -1,9 +1,9 @@
-import { Queue, Worker, Job } from "bullmq";
-import { redis } from "./redis.js";
+import { Queue, Job } from "bullmq";
+import { bullmqRedis } from "./redis.js";
 
 // Queue for enrichment jobs
 export const enrichmentQueue = new Queue("enrichment", {
-  connection: redis,
+  connection: bullmqRedis,
   defaultJobOptions: {
     removeOnComplete: { count: 1000 },
     removeOnFail: { count: 5000 },

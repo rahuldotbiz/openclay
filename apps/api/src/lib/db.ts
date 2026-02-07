@@ -1,6 +1,11 @@
+import { config } from "dotenv";
+import { resolve } from "path";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "@clayflow/db/schema";
+
+// Load .env from monorepo root
+config({ path: resolve(process.cwd(), "../../.env") });
 
 const connectionString = process.env.DATABASE_URL;
 
