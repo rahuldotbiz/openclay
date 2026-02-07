@@ -1,23 +1,7 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Inter", system-ui, sans-serif;
-
-  --color-primary-50: oklch(0.97 0.02 265);
-  --color-primary-100: oklch(0.94 0.04 265);
-  --color-primary-200: oklch(0.88 0.08 265);
-  --color-primary-300: oklch(0.79 0.13 265);
-  --color-primary-400: oklch(0.68 0.18 265);
-  --color-primary-500: oklch(0.58 0.22 265);
-  --color-primary-600: oklch(0.50 0.22 265);
-  --color-primary-700: oklch(0.43 0.19 265);
-  --color-primary-800: oklch(0.37 0.16 265);
-  --color-primary-900: oklch(0.32 0.13 265);
-  --color-primary-950: oklch(0.24 0.10 265);
-}
-
 body {
-  font-family: var(--font-sans);
+  font-family: "Inter", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -27,36 +11,8 @@ body {
   color-scheme: dark;
 }
 
-.dark body {
-  @apply bg-gray-900 text-gray-100;
-}
-
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-gray-100;
-}
-
-.dark ::-webkit-scrollbar-track {
-  @apply bg-gray-800;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-gray-300 rounded-full;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  @apply bg-gray-600;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-400;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-500;
 }

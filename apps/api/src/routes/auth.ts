@@ -5,7 +5,12 @@ const authRoutes = new Hono();
 
 // Handle all better-auth routes
 authRoutes.all("/*", async (c) => {
-  return auth.handler(c.req.raw);
+  try {
+    return await auth.handler(c.req.raw);
+  } catch (error) {
+    console.error("Auth error:", error);
+    throw error;
+  }
 });
 
 export { authRoutes };

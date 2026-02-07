@@ -6,7 +6,6 @@ config({ path: resolve(process.cwd(), "../../.env") });
 
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
-import * as crypto from "crypto";
 import {
   users,
   workspaces,
@@ -14,11 +13,6 @@ import {
   columns,
   rows,
 } from "./schema.js";
-
-// Simple password hashing (in production, use bcrypt or argon2)
-function hashPassword(password: string): string {
-  return crypto.createHash("sha256").update(password).digest("hex");
-}
 
 async function main() {
   const connectionString = process.env.DATABASE_URL;
@@ -37,7 +31,6 @@ async function main() {
     .values({
       email: "demo@clayflow.com",
       name: "Demo User",
-      passwordHash: hashPassword("password123"),
       plan: "free",
     })
     .returning();
